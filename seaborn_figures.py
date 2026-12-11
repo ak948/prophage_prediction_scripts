@@ -21,6 +21,7 @@ parser.add_argument("--Box", help="Box Plot", action="store_true")
 parser.add_argument("--Line", help="Line Graph", action="store_true")
 parser.add_argument("--MultiLine", help="Line Graph with multiple groups to plot", action="store_true")
 parser.add_argument("--Bar", help="Bar Chart", action="store_true")
+parser.add_argument("--MultiBar", help="Bar Chart with multiple bars for the category", action="store_true")
 parser.add_argument("--BarCount", help="Bar Chart for the Count of Specific numbers in column", action="store_true")
 parser.add_argument("--Rel", help="Line Graph with regression", action="store_true")
 parser.add_argument("--Violin", help="Violin Chart", action="store_true")
@@ -108,6 +109,22 @@ if args.Bar:
     plt.ylabel(f'{args.ylabel}')
     plt.xlabel(f'{args.xlabel}')
     plt.title(f'{args.Title}')
+    plt.show()
+    plt.close()
+
+if args.MultiBar:
+    df = pd.read_csv(f"{args.file}", sep="\t", low_memory=False)
+    # Reshape dataframe to use all columns except x-axis
+    df_long = df.melt(id_vars=[args.xaxis], var_name="Column", value_name="Value")
+
+    sns.set_style("whitegrid")
+    sns.barplot(data=df_long,x=args.xaxis,y="Value",hue="Column",dodge=True)
+    #plt.yscale('log')
+    plt.ylabel(f'{args.ylabel}')
+    plt.xlabel(f'{args.xlabel}')
+    plt.title(f'{args.Title}')
+    plt.legend(title="Category", bbox_to_anchor=(1.05, 1), loc='upper left')
+    plt.tight_layout()
     plt.show()
     plt.close()
 
